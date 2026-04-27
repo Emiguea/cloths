@@ -19,4 +19,7 @@ public class Material extends BaseEntity {
     private BigDecimal stockQuantity;
     private BigDecimal unitPrice;
     private String supplier;
+    
+    private BigDecimal safetyStock;
+    private Integer alertStatus;
 }

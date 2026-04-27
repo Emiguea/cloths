@@ -42,6 +42,30 @@ const routes = [
         meta: { title: '生产进度跟踪', icon: 'el-icon-time' }
       },
       {
+        path: 'inventory-alerts',
+        name: 'InventoryAlerts',
+        component: () => import('../views/inventory/InventoryAlertList.vue'),
+        meta: { title: '库存预警列表', icon: 'el-icon-warning-outline' }
+      },
+      {
+        path: 'quality-inspections',
+        name: 'QualityInspections',
+        component: () => import('../views/quality/QualityInspectionList.vue'),
+        meta: { title: '质检记录', icon: 'el-icon-s-claim' }
+      },
+      {
+        path: 'defective-products',
+        name: 'DefectiveProducts',
+        component: () => import('../views/quality/DefectiveProductList.vue'),
+        meta: { title: '不合格品管理', icon: 'el-icon-error' }
+      },
+      {
+        path: 'quality-trace',
+        name: 'QualityTrace',
+        component: () => import('../views/quality/QualityTrace.vue'),
+        meta: { title: '质量追溯', icon: 'el-icon-search' }
+      },
+      {
         path: 'statistics',
         name: 'Statistics',
         component: () => import('../views/statistics/Statistics.vue'),
