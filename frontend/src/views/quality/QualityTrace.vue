@@ -21,7 +21,7 @@
           ></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handleSearch">追溯查询</el-button>
+          <el-button type="primary" @click="handleSearch" v-permission="'quality:trace'">追溯查询</el-button>
           <el-button @click="handleReset">重置</el-button>
         </el-form-item>
       </el-form>
@@ -92,6 +92,7 @@
                 type="primary"
                 size="mini"
                 @click="handleViewDetail(scope.row)"
+                v-permission="'quality:trace'"
               >详情</el-button>
             </template>
           </el-table-column>
