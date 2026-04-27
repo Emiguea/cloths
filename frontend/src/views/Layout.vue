@@ -6,15 +6,15 @@
         <span class="title">服装厂生产管理系统</span>
       </div>
       <div class="user-info">
-        <el-dropdown>
+        <el-dropdown @command="handleCommand">
           <span class="el-dropdown-link">
             <i class="el-icon-user-solid"></i>
-            管理员
+            {{ realName }}
             <i class="el-icon-arrow-down el-icon--right"></i>
           </span>
           <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item>个人信息</el-dropdown-item>
-            <el-dropdown-item divided>退出登录</el-dropdown-item>
+            <el-dropdown-item command="info">个人信息</el-dropdown-item>
+            <el-dropdown-item divided command="logout">退出登录</el-dropdown-item>
           </el-dropdown-menu>
         </el-dropdown>
       </div>
@@ -59,8 +59,30 @@
 </template>
 
 <script>
+import store from '@/store'
+
 export default {
-  name: 'Layout'
+  name: 'Layout',
+  computed: {
+    realName() {
+      return store.getters.realName || store.getters.username || '未登录'
+    }
+  },
+  methods: {
+    handleCommand(command) {
+      if (command === 'logout') {
+        this.$confirm('确定要退出登录吗?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          store.dispatch('logout')
+          this.$message.success('已退出登录')
+          this.$router.push('/login')
+        }).catch(() => {})
+      }
+    }
+  }
 }
 </script>
 

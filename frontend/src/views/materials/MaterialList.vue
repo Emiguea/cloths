@@ -3,6 +3,13 @@
     <el-card>
       <div slot="header">
         <span>物料库存查询</span>
+        <el-button
+          type="primary"
+          size="small"
+          style="margin-left: 10px;"
+          @click="handleAdd"
+          v-permission="'material:create'"
+        >新增物料</el-button>
       </div>
       
       <el-form :inline="true" :model="searchForm" class="search-form">
@@ -60,8 +67,18 @@
         <el-table-column prop="createTime" label="创建时间" width="180"></el-table-column>
         <el-table-column label="操作" width="150" fixed="right">
           <template slot-scope="scope">
-            <el-button type="primary" size="mini" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button type="danger" size="mini" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button
+              type="primary"
+              size="mini"
+              @click="handleEdit(scope.row)"
+              v-permission="'material:update'"
+            >编辑</el-button>
+            <el-button
+              type="danger"
+              size="mini"
+              @click="handleDelete(scope.row)"
+              v-permission="'material:delete'"
+            >删除</el-button>
           </template>
         </el-table-column>
       </el-table>

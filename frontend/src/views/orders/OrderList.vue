@@ -3,6 +3,21 @@
     <el-card>
       <div slot="header">
         <span>生产订单管理</span>
+        <el-button
+          type="primary"
+          size="small"
+          style="margin-left: 10px;"
+          @click="handleAdd"
+          v-permission="'order:create'"
+        >新增订单</el-button>
+        <el-button
+          type="danger"
+          size="small"
+          style="margin-left: 10px;"
+          @click="handleBatchDelete"
+          :disabled="selectedIds.length === 0"
+          v-permission="'order:delete'"
+        >批量删除</el-button>
       </div>
       
       <el-form :inline="true" :model="searchForm" class="search-form">
@@ -61,10 +76,20 @@
         </el-table-column>
         <el-table-column prop="orderDate" label="下单日期" width="120"></el-table-column>
         <el-table-column prop="deliveryDate" label="交货日期" width="120"></el-table-column>
-        <el-table-column label="操作" width="200" fixed="right">
+        <el-table-column label="操作" width="220" fixed="right">
           <template slot-scope="scope">
-            <el-button type="primary" size="mini" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button type="danger" size="mini" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button
+              type="primary"
+              size="mini"
+              @click="handleEdit(scope.row)"
+              v-permission="'order:update'"
+            >编辑</el-button>
+            <el-button
+              type="danger"
+              size="mini"
+              @click="handleDelete(scope.row)"
+              v-permission="'order:delete'"
+            >删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -355,6 +380,24 @@ export default {
         if (error !== 'cancel') {
           console.error('删除订单失败:', error)
           this.$message.error('删除失败')
+        }
+      }
+    },
+    async handleBatchDelete() {
+      try {
+        await this.$confirm(`确定要删除选中的 ${this.selectedIds.length} 个订单吗?`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        })
+        await batchDeleteOrders(this.selectedIds)
+        this.$message.success('批量删除成功')
+        this.selectedIds = []
+        this.loadData()
+      } catch (error) {
+        if (error !== 'cancel') {
+          console.error('批量删除订单失败:', error)
+          this.$message.error('批量删除失败')
         }
       }
     },

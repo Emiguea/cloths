@@ -3,6 +3,13 @@
     <el-card>
       <div slot="header">
         <span>生产进度跟踪</span>
+        <el-button
+          type="primary"
+          size="small"
+          style="margin-left: 10px;"
+          @click="handleAdd"
+          v-permission="'progress:create'"
+        >新增工序</el-button>
       </div>
       
       <el-form :inline="true" :model="searchForm" class="search-form">
@@ -57,20 +64,28 @@
               size="mini"
               @click="handleStart(scope.row)"
               :disabled="scope.row.status !== 'PENDING'"
+              v-permission="'progress:start'"
             >开始</el-button>
             <el-button
               type="primary"
               size="mini"
               @click="handleAddRecord(scope.row)"
               :disabled="scope.row.status !== 'IN_PROGRESS'"
+              v-permission="'progress:report'"
             >报工</el-button>
             <el-button
               type="warning"
               size="mini"
               @click="handleComplete(scope.row)"
               :disabled="scope.row.status !== 'IN_PROGRESS'"
+              v-permission="'progress:complete'"
             >完成</el-button>
-            <el-button type="danger" size="mini" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button
+              type="danger"
+              size="mini"
+              @click="handleDelete(scope.row)"
+              v-permission="'progress:delete'"
+            >删除</el-button>
           </template>
         </el-table-column>
       </el-table>
